@@ -1,0 +1,21 @@
+body {
+  padding-bottom: 2rem;
+}
+
+header h1 {
+  margin: 1rem 0;
+  font-size: 1.75rem;
+}
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.left,
+.right {
+  margin-bottom: 1.5rem;
+}

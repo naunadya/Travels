@@ -3,8 +3,8 @@
 // Пароль возьмите из .env (MYSQL_ROOT_PASSWORD), например через getenv()
 
 return [
-  "host" => "db",
-  "user" => "root",
+  "host" => getenv("MYSQL_HOST"),
+  "user" => getenv("MYSQL_USER"),
   "pass" => getenv("MYSQL_ROOT_PASSWORD"),
   "db"   => "travels",
 ];
