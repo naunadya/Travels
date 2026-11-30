@@ -1,2 +1,2 @@
-FROM php:8.6-alpine
+FROM php:8.2-apache
 RUN docker-php-ext-install mysqli
