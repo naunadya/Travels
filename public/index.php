@@ -13,13 +13,13 @@
         </div>
         <div class="row">
             <nav class="col-xs-12">
-                <?php include_once  __DIR__ ."/../pages/menu.php"; ?>
+                <?php include_once  __DIR__ ."/pages/menu.php"; ?>
             </nav>
         </div>
         <div class="row">
             <?php
             if($page ===1){
-                include_once __DIR__ . "/../pages/tours.php";
+                include_once __DIR__ . "/pages/tours.php";
             }
             ?>
         </div>

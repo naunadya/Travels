@@ -91,7 +91,7 @@
                 echo '<td>' . (int) $coast . '</td>';
                 echo '<td>' . (int) $stars . '</td>';
       
-                echo '<td><a href = "pages/hotelinfo.php?id =' . $id . '>"Подробнее</a.</td>';
+                echo '<td><a href = "/../pages/hotelinfo.php?hotel=' . $id . ' ">Подробнее</a></td>';
                 
                 echo '</tr>';
             }
