@@ -1,10 +1,13 @@
 <?php
 // TODO: хост — имя сервиса Compose («db»), не localhost
-// Пароль возьмите из .env (MYSQL_ROOT_PASSWORD), например через getenv()
-
+    require_once __DIR__ . '/vendor/autoload.php';
+    use Dotenv\Dotenv;
+    $dotenv = Dotenv::createImmutable(__DIR__);
+    $dotenv->load();
+    
 return [
-  "host" => getenv("MYSQL_HOST"),
-  "user" => getenv("MYSQL_USER"),
-  "pass" => getenv("MYSQL_ROOT_PASSWORD"),
+  "host" => $_ENV["MYSQL_HOST"],
+  "user" => $_ENV("MYSQL_USER"),
+  "pass" => $_ENV("MYSQL_ROOT_PASSWORD"),
   "db"   => "travels",
 ];
