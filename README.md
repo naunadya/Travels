@@ -7,6 +7,10 @@ composer install
 ```
 ссылка для скачивания [пакетного менеджера](https://getcomposer.org/download/)
 
+### Чистая остановка проекта, запущенного в dev режиме
+```
+docker compose -f docker-compose.dev.yml down -v
+```
 
 ### Стартовать сервер с переменными окружения
 <!-- ```dash
