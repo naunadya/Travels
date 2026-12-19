@@ -40,6 +40,19 @@
             hotelid int not null,
             foreign key (hotelid) references hotels(id) on delete cascade
             )",
+            "CREATE TABLE IF NOT EXISTS roles(
+            id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            name varchar (32)
+            )",
+            "CREATE TABLE IF NOT EXISTS users(
+            id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            login VARCHAR(32) unique,
+            pass VARCHAR(255),
+            email VARCHAR(255),
+            discount int,
+            roleid int,
+            foreign key (roleid) references roles(id) on delete cascade
+            )",
     
         ];
         foreach ($statements as $i => $sql){
@@ -47,5 +60,42 @@
                 exit('Ошибка при выполнении миграции № '. ($i+1));
             }
         }
+    }
+
+    function register(string $login, string $password, string $email): bool{
+        $login = trim($login);
+        $email = trim($email);
+        $password = trim($password);
+
+        if ($login ==="" || $password === "" || $email=== ""){
+            echo '<p class "text-danger">Все поля должны быть заполнены </p>';
+            return false;
+        }
+
+        if (strlen($login)<3 || strlen($login)>30 ||strlen($password)<3 || strlen($password)>30){
+            echo '<p class "text-danger">Логин не может быть меньше 3 и больше 30</p>';
+            return false;
+        }
+        $db = connect();
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = $db->prepare("insert into users (login, pass, email, roleid) values (?, ?, ?, (Select id from roles where name = 'user' limit 1))");
+        if(!$stmt){
+            echo '<p class "text-danger">Ошибка сервера</p>';
+            return false;
+        }
+        $stmt->bind_param('sss', $login, $hash,  $email);
+        if(!$stmt->execute()){
+            if ($db->errno===1062){
+                 echo '<p class "text-danger">Логин уже существует в базе данных</p>';
+            }else{
+                echo '<p class "text-danger">Ошибка сервера</p>';
+            }
+            $stmt->close();
+            return false;
+
+        };
+
+    
+        return true;
     }
 ?>

@@ -40,3 +40,7 @@ footer {
 
   list-style: none;
 }
+
+[name="regbtn"]{
+  margin: 10px 0px;
+}
