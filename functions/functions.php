@@ -34,6 +34,12 @@
             foreign key (cityid) references cities(id) on delete cascade,
             foreign key (countryid) references countries(id) on delete cascade
             )",
+            "CREATE TABLE IF NOT EXISTS images(
+            id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            imagepath VARCHAR(255),
+            hotelid int not null,
+            foreign key (hotelid) references hotels(id) on delete cascade
+            )",
     
         ];
         foreach ($statements as $i => $sql){
