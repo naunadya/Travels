@@ -53,6 +53,15 @@
             roleid int,
             foreign key (roleid) references roles(id) on delete cascade
             )",
+            "CREATE TABLE IF NOT EXISTS comments(
+            id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            userid int not null,
+            hotelid int not null,
+            comment VARCHAR(1024) not null,
+            approved bool null,
+            foreign key (userid) references users(id) on delete cascade,
+            foreign key (hotelid) references hotels(id) on delete cascade
+            )"
     
         ];
         foreach ($statements as $i => $sql){

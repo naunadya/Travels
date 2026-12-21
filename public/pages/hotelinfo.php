@@ -22,7 +22,7 @@ echo '<h2 class ="text-uppercase text-center">' . $hname . "<h2>";
 echo '<p class ="text-uppercase text-center">' . $hcoast . "<p>";
 echo '<p class ="text-uppercase text-center stars">';
 for ($i = 0; $i < (int) $hstars; $i++) {
-    echo '<span class = "star">*</span>';
+    echo '<span class = "star">⭐</span>';
 
 }
 echo '<p class ="lead text-center">' . $hinfo . "</p>";
