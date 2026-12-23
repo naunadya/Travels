@@ -1,5 +1,7 @@
 <?php
     $page = isset($_GET['page']) ? (int) $_GET['page'] : 0;
+
+
 ?>
 
 
@@ -14,6 +16,9 @@
         <a href="/index.php?page=3" class "nav-link">Регистрация</a> 
     </li>
         <li class="nav-item">
-        <a href="/index.php?page=4" class "nav-link">Админка</a> 
+        <?php
+        $buttonTitle =  isLoggedIn() ? "Личный кабинет" : "Вход";
+        echo '<a href="/index.php?page=4" class="nav-link">'. $buttonTitle .'</a>';
+        ?>
     </li>
 </ul>

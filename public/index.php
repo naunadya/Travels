@@ -1,9 +1,17 @@
-<?php
-include_once __DIR__ . "\..\\functions\\functions.php";
-include_once __DIR__ . "\..\\functions\create_tables.php";
-?>
+<?php 
+session_start();
 
-<?php include_once __DIR__ . "/../components/header.php"; ?>
+include_once __DIR__ . "\..\\functions\\functions.php";
+
+
+if(isset($_GET["logout"])){
+    logoutUser();
+    header("Location: index.php?page=4");
+    exit;
+}
+include_once __DIR__ . "\..\\functions\create_tables.php";
+include_once __DIR__ . "/../components/header.php";
+ ?>
 
 
 
@@ -28,6 +36,12 @@ include_once __DIR__ . "\..\\functions\create_tables.php";
 
     if ($page === 3) {
         include_once __DIR__ . "/pages/registration.php";
+    }
+    if ($page === 4) {
+        include_once __DIR__ . "/pages/login.php";
+    }
+    if ($page === 6) {
+        include_once __DIR__ . "/pages/admin.php";
     }
     ?>
 </div>

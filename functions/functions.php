@@ -103,8 +103,66 @@
             return false;
 
         };
-
     
         return true;
+    }
+
+    function isAdmin(): bool{
+        $user = getCurrentUser();
+        return $user!==null && $user['role'] ==='admin';
+
+    }
+    function getCurrentUser(): ?array{
+       if (!isset($_SESSION['user']) || !is_array($_SESSION['user'])){
+        return null;
+       }
+       return $_SESSION['user'];
+    }
+    function isLoggedIn(): bool{
+        return  getCurrentUser()!==null;
+    }
+
+    function loginUser(string $login, string $password) : bool {
+        $login = trim($login);
+        $password = trim($password);
+
+        if($login==='' || $password=== ''){
+            echo '<p class="text-danger">Введите логин и пароль</p>';
+            return false;
+        }
+
+        $db = connect();
+        $stmt = $db->prepare("select u.id, u.login, u.pass, r.name
+                from users u
+                left join roles r on r.id =u.roleid
+                where login=? limit 1");
+        if(!$stmt){
+            echo '<p class "text-danger">Ошибка Входа</p>';
+            return false;
+        }
+        $stmt->bind_param('s', $login);
+        $stmt->execute();
+        $stmt->bind_result($userId,$dbLogin, $dbPass, $roleName);
+        if(!$stmt->fetch() || !password_verify($password, (string) $dbPass)){
+            $stmt->close();
+            echo '<p class="text-danger">Неверный логин или пароль</p>';
+            return false;
+        }
+        session_regenerate_id(true);
+        $_SESSION['user'] = [
+            'id'=>$userId,
+            'login'=> (string) $dbLogin,
+            'role'=>(string) $roleName
+        ];
+        return true;
+        $stmt->close();
+    }
+
+
+    function logoutUser(): void{
+        $_SESSION = [];
+        if (session_status()==PHP_SESSION_ACTIVE){
+            session_destroy();
+        }
     }
 ?>

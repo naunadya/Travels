@@ -1,6 +1,6 @@
             <div class="row">
                 <footer class="col-xs-12 text-center">
-                    <p>Copyright 2026 TravelA gency</p>
+                    <p>Copyright 2026 TravelAgency</p>
                 </footer>  
             </div>
         </div>
