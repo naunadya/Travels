@@ -46,7 +46,9 @@ $stmt-> close();
 
 echo '<div class="hotel-card well">';
 echo '<h4>' . $hotel . '</h4>';
-echo '<p>' . $country .  ' ' . $coast . ' ' . $stars . ' ' . ' ⭐ </p>';
+echo '<p>' . $country .  ' ' . $coast;
+renderStars((int)$stars);
+echo '</p>';
 echo '</div>';
 echo '<p> <a href="pages/hotelinfo.php?hotel=' . $selectid . '" target="-blank">Больше информации</a></p>';
 
@@ -71,6 +73,9 @@ $img->close();
 
 
 // функция получения комментариев
+renderApprovedComments($selectid);
+
+
 // Проверка авторизации
 
 

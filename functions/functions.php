@@ -57,6 +57,7 @@
             id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
             userid int not null,
             hotelid int not null,
+            stars int not null,
             comment VARCHAR(1024) not null,
             approved bool null,
             foreign key (userid) references users(id) on delete cascade,
@@ -165,4 +166,45 @@
             session_destroy();
         }
     }
+    function renderApprovedComments(int $hotelid) :void {
+        $db = connect();
+        $stmt = $db->prepare('SELECT u.login, c.comment, c.stars FROM comments c 
+        JOIN users u on u.id = c.userid 
+        where c.hotelid = ? and approved=true
+        order by c.id desc' );
+
+        if(!$stmt){
+            echo '<p class="text-muted">Отзывы пока недоступны</p>';
+            return;
+        }
+        $stmt->bind_param('i', $hotelid);
+        $stmt->execute();
+
+        $res = $stmt->get_result();
+
+        echo '<h4>Отзывы потесителей</h4>';
+        if (!$res || $res->num_rows === 0){
+             echo '<p class="text-muted">Подтвержденных отзывов пока нет</p>';
+             $stmt->close();
+             return;
+        }       
+        echo '<div class="reviews">';
+        while ($row = $res->fetch_assoc()) {
+            echo '<div class="well review-card"> ';
+            echo '<p><strong>' .  $row["login"].'</strong> - <span class="review-stars">';
+            renderStars((int)$row["stars"]);
+            echo '<p>'. $row["comment"] .'</p>';
+            echo '</div>';
+        }
+        echo '</div>';
+        $stmt->close();
+    }
+
+    function renderStars(int $stars){
+         for ($i = 0; $i< (int)$stars; $i++){
+            echo '<span>⭐</span>';
+            }
+    }
+
+
 ?>

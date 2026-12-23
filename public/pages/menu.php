@@ -1,7 +1,5 @@
 <?php
     $page = isset($_GET['page']) ? (int) $_GET['page'] : 0;
-
-
 ?>
 
 
