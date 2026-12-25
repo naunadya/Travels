@@ -17,6 +17,14 @@ include_once __DIR__ . "/../components/header.php";
 
 <div class="row">
     <header class="col-xs-12 text-center">
+        <p class="auth-status <?php echo isLoggedIn() ? 'id-in':'' ;?> ">
+        <?php 
+        echo isLoggedIn()
+        ? htmlspecialchars((string) getCurrentUser()['login'], ENT_QUOTES, 'UTF-8')
+        : 'не авторизован';
+        ?>
+        </p>
+
         <h1>Travel Agency</h1>
     </header>
 </div>

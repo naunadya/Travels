@@ -201,10 +201,46 @@
     }
 
     function renderStars(int $stars){
+        echo '<span class="hotel-stars">';
          for ($i = 0; $i< (int)$stars; $i++){
-            echo '<span>⭐</span>';
+            echo '⭐ ';
             }
+        echo '</span>';
     }
 
+    function addComment(int $userId, int $hotelId, string $comment, int $stars) :bool {
+  
+        $comment = trim($comment);
+        if ($userId<=0 ||  $hotelId <=0){
+            echo '<p class="text-danger">Нельзя сохранить отзыв</p>';
+            return false;
+        }
+        if ($comment === "" || mb_strlen($comment)>1024){
+            echo '<p class="text-danger">Текс отзыва обязателен и не должен быть больше 1024 символов</p>';
+            return false;
+        }
+        if ($stars <0||$stars <5){
+            echo '<p class="text-danger">Оыенка должна быть от 1 до 5</p>';
+            return false;
+        }
+        $db = connect();
+        $stmt = $db->prepare('INSET INRO comments (userid, hotelid, stars, comment, approved)
+        values (?, ?, ?, ?, false)');
 
+
+        if(!$stmt){
+            echo '<p class="text-muted">Не удалось сохранить отзыв. Попробуйте позже</p>';
+            return false;
+        }
+        $stmt->bind_param('iiis', $userId,  $hotelId,$stars, $comment);
+        $ok = $stmt->execute();
+        $stmt->close();
+
+        if(!$ok){
+             echo '<p class="text-muted">Не удалось сохранить отзыв, попробуйте позже</p>';
+            return false;
+        }
+        return true;
+        
+    }
 ?>

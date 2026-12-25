@@ -4,7 +4,6 @@
     }
     if (isLoggedIn()){
         $login = getCurrentUser()['login'];
-        echo '<p class ="text-seccess">Вы вошли как <strong>' . $login . "</strong></p>";
         echo '<p><a href="index.php?page=2">Оставить отзыв</a></p>';
         echo '<p><a href="index.php?logout=1">Выйти</a></p>';
         return;

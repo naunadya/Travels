@@ -21,10 +21,7 @@ $stmt->close();
 echo '<h2 class ="text-uppercase text-center">' . $hname . "<h2>";
 echo '<p class ="text-uppercase text-center">' . $hcoast . "<p>";
 echo '<p class ="text-uppercase text-center stars">';
-for ($i = 0; $i < (int) $hstars; $i++) {
-    echo '<span class = "star">⭐</span>';
-
-}
+renderStars((int) $hstars);
 echo '<p class ="lead text-center">' . $hinfo . "</p>";
 
 echo '<div class="row"><div class="col-md-8 col-md-offset-2 text-center">';
