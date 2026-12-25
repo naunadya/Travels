@@ -208,8 +208,8 @@
         echo '</span>';
     }
 
-    function addComment(int $userId, int $hotelId, string $comment, int $stars) :bool {
-  
+    function addComment(int $userId, int $hotelId, int $stars, string $comment) :bool {
+        echo "stars" .  $stars;
         $comment = trim($comment);
         if ($userId<=0 ||  $hotelId <=0){
             echo '<p class="text-danger">Нельзя сохранить отзыв</p>';
@@ -219,12 +219,12 @@
             echo '<p class="text-danger">Текс отзыва обязателен и не должен быть больше 1024 символов</p>';
             return false;
         }
-        if ($stars <0||$stars <5){
-            echo '<p class="text-danger">Оыенка должна быть от 1 до 5</p>';
+        if ($stars <1 || $stars >5){
+            echo '<p class="text-danger">Оценка должна быть от 1 до 5</p>';
             return false;
         }
         $db = connect();
-        $stmt = $db->prepare('INSET INRO comments (userid, hotelid, stars, comment, approved)
+        $stmt = $db->prepare('insert into comments (userid, hotelid, stars, comment, approved)
         values (?, ?, ?, ?, false)');
 
 
@@ -232,7 +232,7 @@
             echo '<p class="text-muted">Не удалось сохранить отзыв. Попробуйте позже</p>';
             return false;
         }
-        $stmt->bind_param('iiis', $userId,  $hotelId,$stars, $comment);
+        $stmt->bind_param('iiis', $userId,  $hotelId, $stars, $comment);
         $ok = $stmt->execute();
         $stmt->close();
 

@@ -1,8 +1,7 @@
 <h3>Комментарии</h3>
 <?php
 $db = connect();
-$selectid = (int) ($_POST["hotelid"] ?? $_GET["hotelid"]);
-echo $selectid;
+$selectid = (int) ($_POST["hotelid"] ?? 0);
 ?>
 
 <form action="index.php?page=2" method="post" class="form-inline">
@@ -10,14 +9,14 @@ echo $selectid;
         <option value="0"> Выберите отель</option>
 
         <?php
-
         if (isset($_POST["addcomment"])) {
             $user = getCurrentUser();
 
             if ($user === null) {
                 echo '<p class="text-danger">Чтобы оставить отзыв войдите на сайт</p>';
             } elseif (addComment((int) $user['id'], $selectid, (int) $_POST['stars'] ?? "", $_POST["comment"] ?? "")) {
-
+            echo "<script>window.location=\"index.php?hotelid=". $selectid . '\"</script>';
+                exit;
             } else {
                 echo '<p>Коммент не сохранился </p>';
             }
@@ -75,7 +74,7 @@ echo $selectid;
         renderStars((int) $stars);
         echo '</p>';
         echo '</div>';
-        echo '<p> <a href="pages/hotelinfo.php?hotel=' . $selectid . '" target="-blank">Больше информации</a></p>';
+        echo '<p> <a href="pages/hotelinfo.php?hotel=' . $selectid . '" target="_blank">Больше информации</a></p>';
 
         $img = $db->prepare('select imagepath from images where hotelid = ?');
         $img->bind_param("i", $selectid);
@@ -108,7 +107,7 @@ echo $selectid;
 
         echo '<h4> Ваш отзыв </h4>';
         echo '<form action="index.php?page=2&hotelid=' . $selectid . '" method="post" >';
-        echo '<div class="from-group"> ';
+        echo '<div class="from-group">';
         echo '<label for="stars">Оценка</label>';
         echo '<select name="stars" id="stars" class="form-control">';
         for ($i = 5; $i > 0; $i--) {
@@ -123,14 +122,4 @@ echo $selectid;
         echo '<input name="hotelid" value=' . $selectid . ' hidden>';
         echo '<button type="submit" name="addcomment" class="btn btn-primary">Отправить</button>';
         echo '</form>';
-        ?>
-
-
-        <?php
-        if ($_SERVER["REQUEST_METHOD"] == "POST") {
-            print_r($_POST);
-            //  echo $userId . '/' . $hotelId . '/'.  $comment .'/'. $stars;
-            // echo "<script>window.location=\"index.php?hotelid=". $selectid . '\"</script>';
-            //     exit;
-        }
         ?>
